@@ -1,0 +1,114 @@
+                 ┌──────────────────┐
+                 │    StudyManager  │
+                 └────────┬─────────┘
+                          ↓
+                 ┌──────────────────┐
+                 │   MENU PRINCIPAL │
+                 └────────┬─────────┘
+                          ↓
+          ┌───────────────┴────────────────┐
+          ↓                                ↓
+   📋 TAREFAS ESCOLARES              📖 ESTUDOS
+          │                                │
+    ┌─────┴─────┐                    ┌─────┴─────┐
+    ↓     ↓     ↓                    ↓           ↓
+ Adicionar Ver  Concluir          Adicionar    Ver
+          ↓
+       Remover
+
+MENU PRINCIPAL:
+========================================
+             STUDYMANAGER
+========================================
+
+1 - Gerenciar tarefas
+2 - Gerenciar estudos
+0 - Sair
+
+Escolha uma opção:
+
+GERENCIAR TAREFAS:
+========== TAREFAS ==========
+
+1 - Adicionar tarefa
+2 - Ver tarefas
+3 - Concluir tarefa
+4 - Remover tarefa
+0 - Voltar
+
+Escolha:
+➕ Adicionar tarefa
+Matéria: Matemática
+Tipo:
+1 - Prova
+2 - Atividade
+3 - Trabalho
+
+Escolha: 1
+
+Tema: Função quadrática
+Data: 20/09/2026
+Prioridade:
+1 - Baixa
+2 - Média
+3 - Alta
+👀 Ver tarefas
+========== MINHAS TAREFAS ==========
+
+[1] Matemática
+    Tipo: Prova
+    Tema: Função quadrática
+    Data: 20/09/2026
+    Prioridade: Alta
+    Status: Pendente
+
+[2] História
+    Tipo: Trabalho
+    Tema: Revolução Francesa
+    Data: 23/09/2026
+    Prioridade: Média
+    Status: Pendente
+✅ Concluir tarefa
+Digite o número da tarefa: 1
+
+Tarefa concluída! ✓
+STATUS: Concluída
+5. 🗑️ Remover tarefa
+4 - Remover tarefa
+
+Digite o número da tarefa: 2
+
+Tarefa removida!
+
+Gerenciar estudos
+========== ESTUDOS ==========
+
+1 - Adicionar sessão de estudo
+2 - Ver sessões de estudo
+0 - Voltar
+
+7. ➕ Criar sessão de estudo
+Matéria: Matemática
+Tema: Função quadrática
+
+Data: 18/09/2026
+
+Horário de início: 19:00
+Horário de término: 20:30
+
+Objetivo:
+Resolver 15 exercícios.
+8. 👀 Ver sessões de estudo
+========== SESSÕES DE ESTUDO ==========
+
+[1]
+18/09/2026 — 19:00 às 20:30
+Matemática
+Função quadrática
+Objetivo: Resolver 15 exercícios.
+
+[2]
+19/09/2026 — 14:00 às 15:00
+Biologia
+Membrana plasmática
+Objetivo: Revisar o conteúdo.
