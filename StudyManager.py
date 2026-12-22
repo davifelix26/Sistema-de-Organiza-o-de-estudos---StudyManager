@@ -1,75 +1,21 @@
-# Funções do Gerenciador de tarefas
-lista_tarefas = []
-sessoes_estudos = []
-def adicionar_tarefas(materia, tema, data_entrega, atencao, tipo_tarefa):
-    estrutura_tarefa = {
-        "Disciplina":materia,
-        "Conteudo":tema,
-        "Prazo":data_entrega,
-        "Prioridade":atencao,
-        "Tipo":tipo_tarefa,
-        "Status": 'Pendente',
-    }
-    lista_tarefas.append(estrutura_tarefa)
-    print("Tarefa adicionada com sucesso!")
-def ver_tarefas():
-    if not lista_tarefas:
-        print("TAREFA VAZIA")
-    else:
-        print(10 * "=", "TAREFAS", 10 * "=")
-        for c, i in enumerate(lista_tarefas):
-            print(f"[{c+1}]\t{i['Disciplina']}")
-            print(f"\tTipo: {i['Tipo']}")
-            print(f"\tTema: {i['Conteudo']}")
-            print(f"\tData: {i['Prazo']}")
-            print(f"\tPrioridade: {i['Prioridade']}")
-            print(f"\tStatus: {i['Status']}")
-def concluir_tarefas(elemento):
-    if 1 <= elemento <= len(lista_tarefas):
-        if lista_tarefas[elemento-1]['Status'] == 'Concluído':
-            print("Essa tarefa já foi concluída")
-        else:
-            lista_tarefas[elemento-1]['Status'] = 'Concluído'
-            print("Tarefa concluída com sucesso!".upper())
-    else:
-        print("Esta tarefa não existe tente novamente.")
+from csv import DictReader
+from app import (
+    adicionar_tarefas,
+    ver_tarefas,
+    concluir_tarefas,
+    remover_tarefas,
+    ver_sessao,
+    adicionar_sessao_estudos,
 
-def remover_tarefas(posicao):
-    if 1 <= posicao <= len(lista_tarefas):
-        lista_tarefas.pop(posicao-1)
-        print("TAREFA REMOVIDA COM SUCESSO. A TAREFA {} FOI REMOVIDA COM SUCESSO!".format(posicao))
-    else:
-        print("ESSA TAREFA NÃO EXISTE. TENTE NOVAMENTE.")
-# Funções do Gerenciador de Estudos
-def adicionar_sessao_estudos(nome_materia, tema, dia, horario_inicial, horario_final, objetivo):
-    estrutura_sessao = {
-        "Materia":nome_materia,
-        "Conteudo":tema,
-        "Data":dia,
-        "Horario_inicial":horario_inicial,
-        "Horario_final":horario_final,
-        "Finalidade":objetivo,
-        "Status":"Pendente"
-    }
-    sessoes_estudos.append(estrutura_sessao)
-    print("Sessão adicionada com sucesso!")
-def ver_sessao():
-    if not sessoes_estudos:
-        print("Sua sessão de estudos está vazia.")
-    else:
-        print("=" * 10, "SESSÕES DE ESTUDOS", "=" * 10)
-        for c, v in enumerate(sessoes_estudos):
-            print(f"[{c+1}]\n{v['Data']} - {v['Horario_inicial']} ás {v['Horario_final']}")
-            print(f"{v['Materia']}\n{v['Conteudo']}")
-            print(f"Objetivo: {v['Finalidade']}")
+)
+# Funções do Gerenciador de tarefas
+sessoes_estudos = []
 # Menu principal
 while True:
-    print(58 * "=", end='\n')
-    print("\t\t\t\t\tSTUDYMANAGER\t\t", end='\n')
-    print(58 * "=", end='\n\n')
-    print("1 - Gerenciar Tarefas")
-    print("2 - Gerenciar Estudos")
-    print("0 - Sair")
+    print(f"""{30*'='}\n{10*" "}STUDYMANAGER\n{30*"="}
+1 - Gerenciar Tarefas
+2 - Gerenciar Estudos
+0 - Sair""")
     try:
         opcao = int(input("Escolha uma opção: ".strip()))
         if opcao == 1:
@@ -124,21 +70,30 @@ while True:
                         ver_tarefas()
                     elif entrada == 3:
                         ver_tarefas()
-                        if not lista_tarefas:
-                            print("A sua lista está vazia")
-                        else:
-                            try:
-                                concluir = int(input("Informe o número da lista que você deseja concluir: "))
-                                concluir_tarefas(concluir)
-                            except ValueError:
-                                print("HOUVE UM ERRO, TENTE NOVAMENTE.")
+                        with open('tarefas.csv', 'r', encoding='utf-8', newline='') as file:
+                            leitor = DictReader(file)
+                            lista_tarefas = [elemento for elemento in leitor]
+                            if not lista_tarefas:
+                                print("A Sua lista de tarefas está vazia.")
+                            else:
+                                try:
+                                    concluir = int(input("Informe o número da lista que você deseja concluir: "))
+                                    concluir_tarefas(concluir)
+                                except ValueError:
+                                    print("HOUVE UM ERRO, TENTE NOVAMENTE.")
                     elif entrada == 4:
-                        if not lista_tarefas:
-                            print("SUA LISTA DE TAREFAS ESTÁ VAZIA. TENTE NOVAMENTE.")
-                        else:
-                            ver_tarefas()
-                            remove = int(input("Informe o número da tarefa que você deseja remover: "))
-                            remover_tarefas(remove)
+                        with open("tarefas.csv", "r", encoding='utf-8', newline='') as arquivo:
+                            leitor = DictReader(arquivo)
+                            lista = [elementos for elementos in leitor]
+                            if not lista:
+                                print("Sua lista de tarefas está vazia.")
+                            else:
+                                ver_tarefas()
+                                try:
+                                    remove = int(input("Informe o número da tarefa que você deseja remover: ").strip())
+                                    print(remover_tarefas(remove))
+                                except ValueError:
+                                    print("HOUVE UM ERRO. POR FAVOR TENTE NOVAMENTE.")
                     elif entrada == 0:
                         print("Voltando ao menu principal...")
                         break
