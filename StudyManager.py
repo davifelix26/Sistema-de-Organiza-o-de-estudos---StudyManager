@@ -5,11 +5,9 @@ from app import (
     concluir_tarefas,
     remover_tarefas,
     ver_sessao,
-    adicionar_sessao_estudos,
-
+    adicionar_sessao_estudos
 )
 # Funções do Gerenciador de tarefas
-sessoes_estudos = []
 # Menu principal
 while True:
     print(f"""{30*'='}\n{10*" "}STUDYMANAGER\n{30*"="}
