@@ -85,13 +85,6 @@ def adicionar_sessao_estudos(nome_materia, tema, dia, horario_inicial, horario_f
             escritor.writerow(estrutura_sessao.keys())
         escritor.writerow(estrutura_sessao.values())
 def ver_sessao():
-    """
-[1]
-18/09/2026 — 19:00 às 20:30
-Matemática
-Função quadrática
-Objetivo: Resolver 15 exercícios.
-    """
     try:
         with open("sessoes_estudos.csv", 'r', encoding='utf-8', newline='') as file:
             leitor = csv.DictReader(file)
