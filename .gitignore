@@ -6,3 +6,5 @@ Arquitetura
 .idea
 .vscode
 __pycache__
+sessao_estudos.c
+tarefas.csv
